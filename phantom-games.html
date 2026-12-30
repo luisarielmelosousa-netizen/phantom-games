@@ -506,8 +506,8 @@
         <p id="heroSub">3 jogos jogáveis — o novo é o Roube um Monstro, online com 8 jogadores por servidor. Ganhe moedas jogando e equipe seu avatar. Sem dinheiro real.</p>
         <div class="hero-btns">
           <a class="btn btn-main js-roube-link" href="https://muse.ai/s/roube-um-monstro-xjp6xcxufx0xgid1/BdMVyhdq7IuFycRRj4fKtL3TGhxt-H1wcpRgY91Pp74" target="_blank" rel="noopener">▶ ROUBE UM MONSTRO</a>
-          <a class="btn btn-ghost" href="https://beamish-frangipane-c3efb4.netlify.app" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
-          <a class="btn btn-ghost" href="https://gentle-zuccutto-426bd4.netlify.app" target="_blank" rel="noopener">▶ QUEBRA-CABEÇAS</a>
+          <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
+          <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/" target="_blank" rel="noopener">▶ QUEBRA-CABEÇAS</a>
           <button class="btn btn-ghost" data-go="jogos">Ver os jogos</button>
         </div>
       </div>
@@ -546,7 +546,7 @@
           <h3>Quebra-Cabeças SmilePhantom</h3>
           <p>Escolha entre <strong>4 quebra-cabeças</strong> do SmilePhantom e do Eclipse e monte peça por peça. É só tocar em jogar, escolher a imagem e começar.</p>
           <div class="play-tags"><span>Quebra-cabeça</span><span>4 imagens</span><span>SmilePhantom</span><span>Eclipse</span></div>
-          <a class="btn btn-main play-btn" href="https://gentle-zuccutto-426bd4.netlify.app" target="_blank" rel="noopener">▶ JOGAR QUEBRA-CABEÇAS</a>
+          <a class="btn btn-main play-btn" href="https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/" target="_blank" rel="noopener">▶ JOGAR QUEBRA-CABEÇAS</a>
           <span class="play-note">Jogável agora — abre o jogo em tela cheia</span>
         </div>
       </article>
@@ -559,7 +559,7 @@
           <h3>SmilePhantom RPG</h3>
           <p>Explore a vila, fale com os NPCs, faça as missões e enfrente os chefes. O jogo já está <strong>jogável</strong> — é só tocar em JOGAR e entrar no mundo do SmilePhantom.</p>
           <div class="play-tags"><span>RPG</span><span>Missões</span><span>NPCs</span><span>Boss</span><span>Jogável</span></div>
-          <a class="btn btn-main play-btn" href="https://beamish-frangipane-c3efb4.netlify.app" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
+          <a class="btn btn-main play-btn" href="https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
           <span class="play-note">Jogável agora — abre o jogo em tela cheia</span>
         </div>
       </article>
@@ -949,7 +949,7 @@
   }
   /* Ao abrir um jogo, leva o nome junto no link (?usuario=...) */
   document.addEventListener("click", function(e){
-    var link = e.target.closest('a[href*="netlify.app"]');
+    var link = e.target.closest('a[href*="github.io"]');
     if(!link || displayName === "SmilePhantom") return;
     try{
       var url = new URL(link.href);
@@ -977,8 +977,8 @@
   }, true);
 
   var categories = [
-    {name:"Quebra-cabeça", desc:"4 imagens do SmilePhantom e do Eclipse para montar", live:true, game:"Quebra-Cabeças SmilePhantom", url:"https://gentle-zuccutto-426bd4.netlify.app", pos:"88% 42%", alt:"O fantasma Eclipse de olhos roxos neon, arte de um dos quebra-cabeças", icon:'<path d="M10 4h4v2.5a2.5 2.5 0 1 0 5 0V4h1v6h-2.5a2.5 2.5 0 1 0 0 5H20v6h-6v-2.5a2.5 2.5 0 1 0-5 0V21H3v-6h2.5a2.5 2.5 0 1 0 0-5H3V4h7Z"/>'},
-    {name:"Aventura", desc:"RPG de missões, NPCs e Boss — jogável agora", live:true, game:"SmilePhantom RPG", url:"https://beamish-frangipane-c3efb4.netlify.app", pos:"72% 50%", alt:"SmilePhantom e o fantasma Eclipse no mundo do RPG", icon:'<path d="M12 3v3M12 6l7 14H5L12 6Z"/><circle cx="12" cy="14" r="2.5"/>'},
+    {name:"Quebra-cabeça", desc:"4 imagens do SmilePhantom e do Eclipse para montar", live:true, game:"Quebra-Cabeças SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/", pos:"88% 42%", alt:"O fantasma Eclipse de olhos roxos neon, arte de um dos quebra-cabeças", icon:'<path d="M10 4h4v2.5a2.5 2.5 0 1 0 5 0V4h1v6h-2.5a2.5 2.5 0 1 0 0 5H20v6h-6v-2.5a2.5 2.5 0 1 0-5 0V21H3v-6h2.5a2.5 2.5 0 1 0 0-5H3V4h7Z"/>'},
+    {name:"Aventura", desc:"RPG de missões, NPCs e Boss — jogável agora", live:true, game:"SmilePhantom RPG", url:"https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/", pos:"72% 50%", alt:"SmilePhantom e o fantasma Eclipse no mundo do RPG", icon:'<path d="M12 3v3M12 6l7 14H5L12 6Z"/><circle cx="12" cy="14" r="2.5"/>'},
     {name:"Corrida", desc:"Pistas e velocidade", icon:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><path d="M3 21h18"/>'},
     {name:"Terror", desc:"Sustos com o Eclipse", icon:'<path d="M6 21V11a6 6 0 0 1 12 0v10l-3-2.5L12 21l-3-2.5L6 21Z"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/>'},
     {name:"Parkour", desc:"Pulos e obstáculos", icon:'<path d="M3 20h6v-5h6v-5h6"/><circle cx="8" cy="7" r="2.5"/>'},
@@ -2012,9 +2012,9 @@
   var MISSIONS = [
     {id:"roube", title:"Jogue o Roube um Monstro", desc:"Entre num servidor, compre um monstro na esteira e guarde na sua base.", reward:40, url:"https://muse.ai/s/roube-um-monstro-xjp6xcxufx0xgid1/BdMVyhdq7IuFycRRj4fKtL3TGhxt-H1wcpRgY91Pp74", roube:true},
     {id:"puzzle", title:"Jogue o Quebra-Cabeças SmilePhantom", desc:"Abra o jogo e monte uma imagem do SmilePhantom ou do Eclipse.",
-     reward:30, url:"https://gentle-zuccutto-426bd4.netlify.app"},
+     reward:30, url:"https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/"},
     {id:"rpg", title:"Jogue o SmilePhantom RPG", desc:"Abra o RPG, explore a vila e fale com os NPCs.",
-     reward:30, url:"https://beamish-frangipane-c3efb4.netlify.app"},
+     reward:30, url:"https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/"},
     {id:"hunt", title:"Complete uma rodada do Caça-Moedas", desc:"Jogue os 25 segundos até o fim aqui na loja.", reward:20},
     {id:"golden", title:"Colete uma moeda dourada", desc:"A moeda dourada do Caça-Moedas vale 15 — e essa missão paga mais.", reward:15}
   ];
