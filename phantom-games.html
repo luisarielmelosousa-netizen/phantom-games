@@ -943,8 +943,29 @@
     }catch(e){}
     return "";
   }
-  var accountName = readNameFromLink();
+  var accountNameFromLink = readNameFromLink();
+  var accountName = accountNameFromLink;
+  try{
+    if(accountName){
+      localStorage.setItem("phantomAccountName", accountName);
+      if(String(accountName).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")!=="smilephantom"){
+        localStorage.removeItem("phantomOwnerAuth");
+        sessionStorage.removeItem("phantomOwnerAuth");
+      }
+    } else {
+      accountName = cleanDisplayName(localStorage.getItem("phantomAccountName") || "");
+    }
+  }catch(e){}
   var displayName = accountName || "Jogador";
+  function syncIdentityUrl(profileName){
+    try{
+      var url = new URL(window.location.href);
+      if(accountName) url.searchParams.set("usuario", accountName);
+      if(profileName) url.searchParams.set("perfil", profileName);
+      window.history.replaceState(null, "", url.toString());
+    }catch(e){}
+  }
+  if(accountName) syncIdentityUrl("");
   function handleFromName(name){
     var handle = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9._]+/g, "").replace(/^[._]+|[._]+$/g, "").slice(0, 24);
@@ -986,7 +1007,11 @@
     try{ fromUrl = new URLSearchParams(window.location.search).get("perfil") || ""; }catch(e){}
     var urlName = validProfileName(fromUrl);
     if(urlName){
-      try{ localStorage.setItem(profileNameStorageKey(), urlName); }catch(e){}
+      try{
+        localStorage.setItem(profileNameStorageKey(), urlName);
+        if(accountName) localStorage.setItem("phantomAccountName", accountName);
+      }catch(e){}
+      syncIdentityUrl(urlName);
       return urlName;
     }
     try{ return validProfileName(localStorage.getItem(profileNameStorageKey()) || ""); }catch(e){ return ""; }
@@ -999,12 +1024,11 @@
     }
     var name = validProfileName(requested);
     if(!name){ toast("Esse nome não pode ser usado."); return false; }
-    try{ localStorage.setItem(profileNameStorageKey(), name); }catch(e){}
     try{
-      var url = new URL(window.location.href);
-      url.searchParams.set("perfil", name);
-      window.history.replaceState(null, "", url.toString());
+      localStorage.setItem(profileNameStorageKey(), name);
+      if(accountName) localStorage.setItem("phantomAccountName", accountName);
     }catch(e){}
+    syncIdentityUrl(name);
     applyDisplayName(name, !!accountName);
     toast("Nome do perfil salvo: " + name);
     return true;
@@ -2487,7 +2511,7 @@
       }).join("");
       if(hash === OWNER_EMAIL_HASH){
         document.getElementById("ownerEmail").value = "";
-        try{ sessionStorage.setItem("phantomOwnerAuth","1"); }catch(e){}
+        try{ sessionStorage.setItem("phantomOwnerAuth","1"); localStorage.setItem("phantomOwnerAuth","1"); if(accountName) localStorage.setItem("phantomAccountName", accountName); }catch(e){}
         setAdminUnlocked(true);
         toast("Bem-vindo, dono! Painel liberado.");
       } else {
@@ -2501,7 +2525,7 @@
     if(e.key === "Enter") document.getElementById("adminLoginBtn").click();
   });
   document.getElementById("adminLogoutBtn").addEventListener("click", function(){
-    try{ sessionStorage.removeItem("phantomOwnerAuth"); }catch(e){}
+    try{ sessionStorage.removeItem("phantomOwnerAuth"); localStorage.removeItem("phantomOwnerAuth"); }catch(e){}
     setAdminUnlocked(false);
     document.getElementById("ownerEmail").value = "";
     toast("Você saiu do painel do dono.");
@@ -2518,7 +2542,7 @@
     if(normalized!=="smilephantom"){ card.remove(); return; }
     card.hidden=false;
     var authed=false;
-    try{ authed=sessionStorage.getItem("phantomOwnerAuth")==="1"; }catch(e){}
+    try{ authed=sessionStorage.getItem("phantomOwnerAuth")==="1" || localStorage.getItem("phantomOwnerAuth")==="1"; }catch(e){}
     setAdminUnlocked(authed);
   })();
 
