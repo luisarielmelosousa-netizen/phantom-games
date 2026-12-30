@@ -729,11 +729,11 @@
       <div class="mini-avatar js-mini" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none" shape-rendering="crispEdges"><rect x="18" y="2" width="28" height="18" fill="#17102b"/><rect x="18" y="14" width="28" height="6" fill="#7c3aed"/><rect x="10" y="20" width="44" height="5" fill="#17102b"/><rect x="14" y="25" width="36" height="36" fill="#f5f0ff"/><rect x="44" y="25" width="6" height="36" fill="#c9bce4"/><rect x="20" y="38" width="8" height="4" fill="#17102b"/><rect x="36" y="38" width="8" height="4" fill="#17102b"/><rect x="21" y="47" width="4" height="4" fill="#17102b"/><rect x="25" y="51" width="14" height="4" fill="#17102b"/><rect x="39" y="47" width="4" height="4" fill="#17102b"/></svg>
       </div>
-      <div style="flex:1;min-width:0"><b id="profileName">SmilePhantom</b><span><span id="profileHandle">@smilephantom</span> · Nível 1 · <span id="profileCoins">0 moedas</span></span></div>
+      <div style="flex:1;min-width:0"><b id="profileName">Jogador</b><span><span id="profileHandle">@jogador</span> · Nível 1 · <span id="profileCoins">0 moedas</span></span></div>
       <button class="btn btn-ghost" data-go="avatar" style="padding:11px 16px">Editar</button>
     </div>
 
-    <div class="admin-card admin" id="adminCard">
+    <div class="admin-card admin" id="adminCard" hidden>
       <div class="admin-head">
         <span class="n-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M5 18 3.5 8 9 12l3-7 3 7 5.5-4L19 18"/></svg></span>
         <div style="flex:1;min-width:200px">
@@ -744,11 +744,11 @@
       </div>
 
       <div id="adminLocked">
-        <p class="admin-note">Entre com o e-mail da conta dona para fazer avisos e editar os textos do site.</p>
+        <p class="admin-note">Confirme a conta dona para fazer avisos e editar os textos do site.</p>
         <div class="admin-form">
-          <label for="ownerEmail">E-mail do dono</label>
+          <label for="ownerEmail">Confirmação do dono</label>
           <div class="name-row">
-            <input id="ownerEmail" type="email" autocomplete="email" placeholder="seu e-mail de dono" aria-label="E-mail do dono">
+            <input id="ownerEmail" type="password" autocomplete="off" placeholder="confirmação do dono" aria-label="Confirmação do dono">
             <button class="btn btn-main" id="adminLoginBtn">Entrar</button>
           </div>
         </div>
@@ -931,14 +931,14 @@
     return "";
   }
   var accountName = readNameFromLink();
-  var displayName = accountName || "SmilePhantom";
+  var displayName = accountName || "Jogador";
   function handleFromName(name){
     var handle = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9._]+/g, "").replace(/^[._]+|[._]+$/g, "").slice(0, 24);
-    return "@" + (handle || "smilephantom");
+    return "@" + (handle || "jogador");
   }
   function applyDisplayName(name, fromLink){
-    displayName = cleanDisplayName(name) || "SmilePhantom";
+    displayName = cleanDisplayName(name) || "Jogador";
     var handle = handleFromName(displayName);
     document.getElementById("topName").textContent = displayName;
     document.getElementById("topSub").textContent = fromLink
@@ -952,6 +952,7 @@
     document.getElementById("welcomeCard").hidden = !fromLink;
     document.title = displayName + " · Phantom Games";
   }
+  if(!accountName) applyDisplayName("Jogador", false);
   if(accountName){
     applyDisplayName(accountName, true);
     setTimeout(function(){ toast("Olá, " + displayName + "! Você entrou com sua conta."); }, 450);
@@ -2413,6 +2414,7 @@
       }).join("");
       if(hash === OWNER_EMAIL_HASH){
         document.getElementById("ownerEmail").value = "";
+        try{ sessionStorage.setItem("phantomOwnerAuth","1"); }catch(e){}
         setAdminUnlocked(true);
         toast("Bem-vindo, dono! Painel liberado.");
       } else {
@@ -2426,6 +2428,7 @@
     if(e.key === "Enter") document.getElementById("adminLoginBtn").click();
   });
   document.getElementById("adminLogoutBtn").addEventListener("click", function(){
+    try{ sessionStorage.removeItem("phantomOwnerAuth"); }catch(e){}
     setAdminUnlocked(false);
     document.getElementById("ownerEmail").value = "";
     toast("Você saiu do painel do dono.");
@@ -2433,6 +2436,18 @@
   fillSiteFields(SITE_DEFAULTS);
   renderOwnerNotices();
   renderAdminNotices();
+  /* Painel só existe na tela para a conta SmilePhantom; o conteúdo só abre
+     depois da confirmação do dono (flag de sessão, sem e-mail visível).
+     Para qualquer outro nome, o cartão é removido do DOM. */
+  (function(){
+    var card=document.getElementById("adminCard");
+    var normalized=String(accountName||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    if(normalized!=="smilephantom"){ card.remove(); return; }
+    card.hidden=false;
+    var authed=false;
+    try{ authed=sessionStorage.getItem("phantomOwnerAuth")==="1"; }catch(e){}
+    setAdminUnlocked(authed);
+  })();
 
   /* ---------- Friends + settings ---------- */
   document.getElementById("friendBtn").addEventListener("click", function(){
