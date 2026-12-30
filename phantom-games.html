@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>Phantom Games</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script>
+
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2453,6 +2455,20 @@
   });
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<button id="pgInstallBtn" type="button" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:9999;background:#7c3aed;color:#fff;border:2px solid #c084fc;border-radius:999px;padding:12px 20px;font:700 15px Nunito,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)">📲 Instalar Phantom Games</button>
+<script>
+(function(){
+  var deferred=null, btn=document.getElementById("pgInstallBtn");
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
+  if(standalone) return;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;btn.style.display="block";});
+  window.addEventListener("appinstalled",function(){btn.style.display="none";deferred=null;});
+  btn.addEventListener("click",function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;btn.style.display="none";});
+  });
+})();
+</script>
 </body>
 </html>

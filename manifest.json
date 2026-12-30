@@ -6,15 +6,16 @@
   "start_url": "./phantom-games.html",
   "scope": "./",
   "id": "./phantom-games.html",
-  "display": "fullscreen",
+  "display": "standalone",
   "display_override": [
     "fullscreen",
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#07030f",
   "theme_color": "#7c3aed",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-192.png",
