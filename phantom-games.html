@@ -12,7 +12,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script>
+<script>
+window.PG_VERSION="v6";
+if("serviceWorker" in navigator){
+  var pgReloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(pgReloaded || sessionStorage.getItem("pgSwReloadV6")==="1") return;
+    pgReloaded=true; try{sessionStorage.setItem("pgSwReloadV6","1");}catch(e){}
+    location.reload();
+  });
+  navigator.serviceWorker.register("sw.js?v=6",{scope:"./",updateViaCache:"none"}).then(function(reg){
+    reg.update().catch(function(){});
+    if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+  }).catch(function(){});
+}
+</script>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -746,6 +760,17 @@
       </div>
     </div>
 
+    <div class="panel" id="accountPanel" style="margin-top:14px">
+      <h3>Conta neste aparelho</h3>
+      <p class="page-sub" id="accountStatus" style="margin:6px 0 12px">Conferindo sua conta...</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn btn-main" id="switchAccountBtn" href="https://muse.ai/s/phantom-games-servidor-xrxb6xcxumxcfpbxb/0Cs59uiHc-MK60NqMZrw07A2e92lHh_FU0tQRB-I8ME" style="padding:11px 16px;text-decoration:none">Entrar / trocar conta</a>
+        <button class="btn btn-ghost" id="forceUpdateBtn" type="button" style="padding:11px 16px">Atualizar site</button>
+        <button class="btn btn-ghost" id="logoutDeviceBtn" type="button" style="padding:11px 16px">Sair neste aparelho</button>
+      </div>
+      <p class="page-sub" style="margin:10px 0 0;font-size:12px">Phantom Games v6</p>
+    </div>
+
     <div class="admin-card admin" id="adminCard" hidden>
       <div class="admin-head">
         <span class="n-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M5 18 3.5 8 9 12l3-7 3 7 5.5-4L19 18"/></svg></span>
@@ -945,17 +970,71 @@
   }
   var accountNameFromLink = readNameFromLink();
   var accountName = accountNameFromLink;
+  var ownerFlagFromLink = false;
+  try{
+    var qp = new URLSearchParams(window.location.search);
+    ownerFlagFromLink = ["dono","isowner","isOwner","owner","ehdono"].some(function(k){
+      return /^(1|true|sim|yes)$/i.test(qp.get(k) || "");
+    });
+  }catch(e){}
+  function cookieGet(name){
+    try{
+      var m=document.cookie.match(new RegExp("(?:^|; )"+name+"=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    }catch(e){ return ""; }
+  }
+  function cookieSet(name,value){
+    try{ document.cookie=name+"="+encodeURIComponent(value)+"; Max-Age=31536000; Path=/phantom-games/; SameSite=Lax"; }catch(e){}
+  }
+  function cookieClear(name){
+    try{ document.cookie=name+"=; Max-Age=0; Path=/phantom-games/; SameSite=Lax"; }catch(e){}
+  }
+  function readStoredAccount(){
+    var raw="";
+    try{ raw=localStorage.getItem("phantomAccountV6") || sessionStorage.getItem("phantomAccountV6") || cookieGet("phantomAccountV6") || ""; }catch(e){}
+    if(raw){
+      try{
+        var obj=JSON.parse(raw);
+        if(obj && obj.name) return {name:cleanDisplayName(obj.name), owner:!!obj.owner};
+      }catch(e){}
+    }
+    var legacy="";
+    try{ legacy=localStorage.getItem("phantomAccountName") || sessionStorage.getItem("phantomAccountName") || cookieGet("phantomAccountName") || ""; }catch(e){}
+    return {name:cleanDisplayName(legacy), owner:false};
+  }
+  function storeAccount(name, owner){
+    if(!name) return;
+    var payload=JSON.stringify({name:name, owner:!!owner, ts:Date.now()});
+    try{
+      localStorage.setItem("phantomAccountV6",payload);
+      localStorage.setItem("phantomAccountName",name);
+      sessionStorage.setItem("phantomAccountV6",payload);
+      sessionStorage.setItem("phantomAccountName",name);
+    }catch(e){}
+    cookieSet("phantomAccountV6",payload);
+    cookieSet("phantomAccountName",name);
+  }
+  var storedAccount = readStoredAccount();
+  var accountOwnerFlag = ownerFlagFromLink || (!accountName && storedAccount.owner);
   try{
     if(accountName){
-      localStorage.setItem("phantomAccountName", accountName);
-      if(String(accountName).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")!=="smilephantom"){
+      storeAccount(accountName, accountOwnerFlag || normalizedOwnerName(accountName));
+      if(!accountOwnerFlag && normalizedOwnerName(accountName)!=="smilephantom"){
         localStorage.removeItem("phantomOwnerAuth");
         sessionStorage.removeItem("phantomOwnerAuth");
       }
-    } else {
-      accountName = cleanDisplayName(localStorage.getItem("phantomAccountName") || "");
+    } else if(storedAccount.name){
+      accountName = storedAccount.name;
+      storeAccount(accountName, accountOwnerFlag);
+    } else if(localStorage.getItem("phantomOwnerAuth")==="1" || sessionStorage.getItem("phantomOwnerAuth")==="1"){
+      accountName = "SmilePhantom";
+      accountOwnerFlag = true;
+      storeAccount(accountName,true);
     }
   }catch(e){}
+  function normalizedOwnerName(name){
+    return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  }
   var displayName = accountName || "Jogador";
   function syncIdentityUrl(profileName){
     try{
@@ -992,7 +1071,7 @@
     return String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]/g, "");
   }
-  var isOwnerAccount = normalizedNameKey(accountName) === "smilephantom";
+  var isOwnerAccount = accountOwnerFlag || normalizedNameKey(accountName) === "smilephantom";
   function profileNameStorageKey(){
     return "phantomProfileName:" + (normalizedNameKey(accountName) || "visitante");
   }
@@ -1009,12 +1088,16 @@
     if(urlName){
       try{
         localStorage.setItem(profileNameStorageKey(), urlName);
-        if(accountName) localStorage.setItem("phantomAccountName", accountName);
+        if(accountName) storeAccount(accountName,isOwnerAccount);
       }catch(e){}
       syncIdentityUrl(urlName);
       return urlName;
     }
-    try{ return validProfileName(localStorage.getItem(profileNameStorageKey()) || ""); }catch(e){ return ""; }
+    try{
+      var saved=validProfileName(localStorage.getItem(profileNameStorageKey()) || "");
+      if(!accountName && normalizedNameKey(saved)==="jogador") return "";
+      return saved;
+    }catch(e){ return ""; }
   }
   function saveProfileName(raw){
     var requested = cleanDisplayName(raw);
@@ -1026,7 +1109,7 @@
     if(!name){ toast("Esse nome não pode ser usado."); return false; }
     try{
       localStorage.setItem(profileNameStorageKey(), name);
-      if(accountName) localStorage.setItem("phantomAccountName", accountName);
+      if(accountName) storeAccount(accountName,isOwnerAccount);
     }catch(e){}
     syncIdentityUrl(name);
     applyDisplayName(name, !!accountName);
@@ -2511,7 +2594,7 @@
       }).join("");
       if(hash === OWNER_EMAIL_HASH){
         document.getElementById("ownerEmail").value = "";
-        try{ sessionStorage.setItem("phantomOwnerAuth","1"); localStorage.setItem("phantomOwnerAuth","1"); if(accountName) localStorage.setItem("phantomAccountName", accountName); }catch(e){}
+        try{ sessionStorage.setItem("phantomOwnerAuth","1"); localStorage.setItem("phantomOwnerAuth","1"); if(accountName) storeAccount(accountName,isOwnerAccount); }catch(e){}
         setAdminUnlocked(true);
         toast("Bem-vindo, dono! Painel liberado.");
       } else {
@@ -2538,12 +2621,48 @@
      Para qualquer outro nome, o cartão é removido do DOM. */
   (function(){
     var card=document.getElementById("adminCard");
-    var normalized=String(accountName||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-    if(normalized!=="smilephantom"){ card.remove(); return; }
+    if(!isOwnerAccount){ card.remove(); return; }
     card.hidden=false;
     var authed=false;
     try{ authed=sessionStorage.getItem("phantomOwnerAuth")==="1" || localStorage.getItem("phantomOwnerAuth")==="1"; }catch(e){}
     setAdminUnlocked(authed);
+  })();
+
+  /* ---------- Conta: status, trocar, sair, atualizar ---------- */
+  (function(){
+    var status=document.getElementById("accountStatus");
+    if(status){
+      status.textContent = accountName
+        ? ("Você está como " + displayName + (isOwnerAccount ? " · conta do dono" : " · conta de jogador") + ".")
+        : "Você ainda não entrou com uma conta neste aparelho.";
+    }
+    var logout=document.getElementById("logoutDeviceBtn");
+    if(logout) logout.addEventListener("click",function(){
+      try{
+        ["phantomAccountV6","phantomAccountName","phantomOwnerAuth"].forEach(function(k){
+          localStorage.removeItem(k); sessionStorage.removeItem(k);
+        });
+        localStorage.removeItem(profileNameStorageKey());
+      }catch(e){}
+      cookieClear("phantomAccountV6"); cookieClear("phantomAccountName");
+      location.replace("phantom-games.html?v=6");
+    });
+    var update=document.getElementById("forceUpdateBtn");
+    if(update) update.addEventListener("click",function(){
+      update.disabled=true; update.textContent="Atualizando...";
+      var done=function(){ location.replace("phantom-games.html?v=6&t="+Date.now()); };
+      try{
+        var jobs=[];
+        if(window.caches) jobs.push(caches.keys().then(function(keys){
+          return Promise.all(keys.filter(function(k){return k.indexOf("phantom-games")===0;}).map(function(k){return caches.delete(k);}));
+        }));
+        if("serviceWorker" in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+          return Promise.all(regs.map(function(r){return r.unregister();}));
+        }));
+        Promise.all(jobs).then(done).catch(done);
+        setTimeout(done,2500);
+      }catch(e){ done(); }
+    });
   })();
 
   /* ---------- Friends + settings ---------- */

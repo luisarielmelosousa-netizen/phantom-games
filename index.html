@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phantom Games</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=6">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta http-equiv="refresh" content="0; url=phantom-games.html">
 <script>
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}
-location.replace("phantom-games.html");
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=6",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update();}).catch(function(){});}
+location.replace("phantom-games.html"+window.location.search+window.location.hash);
 </script>
 </head>
 <body style="background:#07030f;color:#fff;font-family:sans-serif">
