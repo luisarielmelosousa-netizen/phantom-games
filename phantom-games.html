@@ -21,7 +21,7 @@ if("serviceWorker" in navigator){
     pgReloaded=true; try{sessionStorage.setItem("pgSwReloadV6","1");}catch(e){}
     location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=9",{scope:"./",updateViaCache:"none"}).then(function(reg){
+  navigator.serviceWorker.register("sw.js?v=10",{scope:"./",updateViaCache:"none"}).then(function(reg){
     reg.update().catch(function(){});
     if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
   }).catch(function(){});
@@ -550,7 +550,7 @@ if("serviceWorker" in navigator){
       <div class="sec-head"><h2>Jogar agora</h2><span>4 jogos</span></div>
       <article class="play-card">
       <div class="play-cover" style="min-height:210px;background:radial-gradient(420px 220px at 50% 0%,#7c3aed,#170a38 78%);display:grid;place-items:center">
-        <svg viewBox="0 0 320 180" width="86%" height="180" role="img" aria-label="Carro roxo correndo contra o fantasma Eclipse">
+        <svg viewBox="0 0 320 180" width="86%" height="180" role="img" aria-label="Carro roxo correndo numa pista 3D">
           <path d="M0 150 L110 96 L210 96 L320 150 L320 180 L0 180 Z" fill="#2b2f36"/>
           <path d="M160 100 L160 176" stroke="#fff" stroke-width="7" stroke-dasharray="16 14"/>
           <path d="M18 152 L112 98 M302 152 L208 98" stroke="#e23b3b" stroke-width="8"/>
@@ -562,8 +562,8 @@ if("serviceWorker" in navigator){
       </div>
       <div class="play-body">
         <h3>Corrida SmilePhantom</h3>
-        <p>Corrida <strong>3D</strong> contra o <strong>Eclipse fantasma</strong>: 10 fases, ele fica melhor a cada uma. Ganhe dinheiro e compre <strong>34 carros</strong> na garagem, do pior ao melhor.</p>
-        <div class="play-tags"><span>Corrida 3D</span><span>10 fases</span><span>34 carros</span><span>Offline</span></div>
+        <p>Corrida <strong>3D</strong> contra <strong>9 adversários</strong> em <strong>32 mapas</strong>. Ganhe dinheiro e compre <strong>34 carros</strong> na loja.</p>
+        <div class="play-tags"><span>Corrida 3D</span><span>32 mapas</span><span>34 carros</span><span>Offline</span></div>
         <a class="btn btn-main play-btn" href="https://luisarielmelosousa-netizen.github.io/phantom-games/corrida-smilephantom.html" target="_blank" rel="noopener">▶ JOGAR CORRIDA</a>
         <span class="play-note">Jogável agora — abre o jogo em tela cheia</span>
       </div>
@@ -790,7 +790,7 @@ if("serviceWorker" in navigator){
         <button class="btn btn-ghost" id="forceUpdateBtn" type="button" style="padding:11px 16px">Atualizar site</button>
         <button class="btn btn-ghost" id="logoutDeviceBtn" type="button" style="padding:11px 16px">Sair neste aparelho</button>
       </div>
-      <p class="page-sub" style="margin:10px 0 0;font-size:12px">Phantom Games v9</p>
+      <p class="page-sub" style="margin:10px 0 0;font-size:12px">Phantom Games v10</p>
     </div>
 
     <div class="admin-card admin" id="adminCard" hidden>
@@ -1178,7 +1178,7 @@ if("serviceWorker" in navigator){
   var categories = [
     {name:"Quebra-cabeça", desc:"4 imagens do SmilePhantom e do Eclipse para montar", live:true, game:"Quebra-Cabeças SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/", pos:"88% 42%", alt:"O fantasma Eclipse de olhos roxos neon, arte de um dos quebra-cabeças", icon:'<path d="M10 4h4v2.5a2.5 2.5 0 1 0 5 0V4h1v6h-2.5a2.5 2.5 0 1 0 0 5H20v6h-6v-2.5a2.5 2.5 0 1 0-5 0V21H3v-6h2.5a2.5 2.5 0 1 0 0-5H3V4h7Z"/>'},
     {name:"Aventura", desc:"RPG de missões, NPCs e Boss — jogável agora", live:true, game:"SmilePhantom RPG", url:"https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/", pos:"72% 50%", alt:"SmilePhantom e o fantasma Eclipse no mundo do RPG", icon:'<path d="M12 3v3M12 6l7 14H5L12 6Z"/><circle cx="12" cy="14" r="2.5"/>'},
-    {name:"Corrida", desc:"Corrida 3D contra o Eclipse, 34 carros na garagem — jogável agora", live:true, game:"Corrida SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/phantom-games/corrida-smilephantom.html", pos:"50% 50%", alt:"Carro roxo correndo contra o fantasma Eclipse", icon:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><path d="M3 21h18"/>'},
+    {name:"Corrida", desc:"Corrida 3D, 32 mapas e 34 carros na loja — jogável agora", live:true, game:"Corrida SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/phantom-games/corrida-smilephantom.html", pos:"50% 50%", alt:"Carro roxo correndo contra o fantasma Eclipse", icon:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><path d="M3 21h18"/>'},
     {name:"Terror", desc:"Sustos com o Eclipse", icon:'<path d="M6 21V11a6 6 0 0 1 12 0v10l-3-2.5L12 21l-3-2.5L6 21Z"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/>'},
     {name:"Parkour", desc:"10 fases de pulos, lava, espinhos e moedas — jogável agora", live:true, game:"Parkour SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/phantom-games/parkour-smilephantom.html", pos:"50% 50%", alt:"SmilePhantom pulando plataformas no Parkour", icon:'<path d="M3 20h6v-5h6v-5h6"/><circle cx="8" cy="7" r="2.5"/>'},
     {name:"Simulação", desc:"Crie e cuide do seu mundo", icon:'<path d="M4 21V9l6-4v16M10 21V12h6v9M16 21V7l4 3v11M2 21h20"/>'}
