@@ -21,7 +21,7 @@ if("serviceWorker" in navigator){
     pgReloaded=true; try{sessionStorage.setItem("pgSwReloadV6","1");}catch(e){}
     location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=10",{scope:"./",updateViaCache:"none"}).then(function(reg){
+  navigator.serviceWorker.register("sw.js?v=11",{scope:"./",updateViaCache:"none"}).then(function(reg){
     reg.update().catch(function(){});
     if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
   }).catch(function(){});
@@ -530,7 +530,7 @@ if("serviceWorker" in navigator){
         <div class="hero-btns">
           <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/phantom-games/corrida-smilephantom.html" target="_blank" rel="noopener">▶ JOGAR CORRIDA</a>
           <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/phantom-games/parkour-smilephantom.html" target="_blank" rel="noopener">▶ JOGAR PARKOUR</a>
-      <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
+      <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/phantom-games/smilephantom-rpg.html" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
           <a class="btn btn-ghost" href="https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/" target="_blank" rel="noopener">▶ QUEBRA-CABEÇAS</a>
           <button class="btn btn-ghost" data-go="jogos">Ver os jogos</button>
         </div>
@@ -609,9 +609,9 @@ if("serviceWorker" in navigator){
         </div>
         <div class="play-body">
           <h3>SmilePhantom RPG</h3>
-          <p>Explore a vila, fale com os NPCs, faça as missões e enfrente os chefes. O jogo já está <strong>jogável</strong> — é só tocar em JOGAR e entrar no mundo do SmilePhantom.</p>
-          <div class="play-tags"><span>RPG</span><span>Missões</span><span>NPCs</span><span>Boss</span><span>Jogável</span></div>
-          <a class="btn btn-main play-btn" href="https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
+          <p>Remake novo: mundo aberto 3D, 35 missões, NPCs, Dash, loja de equipamentos e chefe final. É só tocar em JOGAR e entrar no mundo do SmilePhantom.</p>
+          <div class="play-tags"><span>RPG</span><span>35 missões</span><span>NPCs</span><span>Chefe final</span><span>Jogável</span></div>
+          <a class="btn btn-main play-btn" href="https://luisarielmelosousa-netizen.github.io/phantom-games/smilephantom-rpg.html" target="_blank" rel="noopener">▶ JOGAR O RPG</a>
           <span class="play-note">Jogável agora — abre o jogo em tela cheia</span>
         </div>
       </article>
@@ -790,7 +790,7 @@ if("serviceWorker" in navigator){
         <button class="btn btn-ghost" id="forceUpdateBtn" type="button" style="padding:11px 16px">Atualizar site</button>
         <button class="btn btn-ghost" id="logoutDeviceBtn" type="button" style="padding:11px 16px">Sair neste aparelho</button>
       </div>
-      <p class="page-sub" style="margin:10px 0 0;font-size:12px">Phantom Games v10</p>
+      <p class="page-sub" style="margin:10px 0 0;font-size:12px">Phantom Games v11</p>
     </div>
 
     <div class="admin-card admin" id="adminCard" hidden>
@@ -1177,7 +1177,7 @@ if("serviceWorker" in navigator){
 
   var categories = [
     {name:"Quebra-cabeça", desc:"4 imagens do SmilePhantom e do Eclipse para montar", live:true, game:"Quebra-Cabeças SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/", pos:"88% 42%", alt:"O fantasma Eclipse de olhos roxos neon, arte de um dos quebra-cabeças", icon:'<path d="M10 4h4v2.5a2.5 2.5 0 1 0 5 0V4h1v6h-2.5a2.5 2.5 0 1 0 0 5H20v6h-6v-2.5a2.5 2.5 0 1 0-5 0V21H3v-6h2.5a2.5 2.5 0 1 0 0-5H3V4h7Z"/>'},
-    {name:"Aventura", desc:"RPG de missões, NPCs e Boss — jogável agora", live:true, game:"SmilePhantom RPG", url:"https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/", pos:"72% 50%", alt:"SmilePhantom e o fantasma Eclipse no mundo do RPG", icon:'<path d="M12 3v3M12 6l7 14H5L12 6Z"/><circle cx="12" cy="14" r="2.5"/>'},
+    {name:"Aventura", desc:"Remake 3D: 35 missões, NPCs e chefe final — jogável agora", live:true, game:"SmilePhantom RPG", url:"https://luisarielmelosousa-netizen.github.io/phantom-games/smilephantom-rpg.html", pos:"72% 50%", alt:"SmilePhantom e o fantasma Eclipse no mundo do RPG", icon:'<path d="M12 3v3M12 6l7 14H5L12 6Z"/><circle cx="12" cy="14" r="2.5"/>'},
     {name:"Corrida", desc:"Corrida 3D, 32 mapas e 34 carros na loja — jogável agora", live:true, game:"Corrida SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/phantom-games/corrida-smilephantom.html", pos:"50% 50%", alt:"Carro roxo correndo contra o fantasma Eclipse", icon:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><path d="M3 21h18"/>'},
     {name:"Terror", desc:"Sustos com o Eclipse", icon:'<path d="M6 21V11a6 6 0 0 1 12 0v10l-3-2.5L12 21l-3-2.5L6 21Z"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/>'},
     {name:"Parkour", desc:"10 fases de pulos, lava, espinhos e moedas — jogável agora", live:true, game:"Parkour SmilePhantom", url:"https://luisarielmelosousa-netizen.github.io/phantom-games/parkour-smilephantom.html", pos:"50% 50%", alt:"SmilePhantom pulando plataformas no Parkour", icon:'<path d="M3 20h6v-5h6v-5h6"/><circle cx="8" cy="7" r="2.5"/>'},
@@ -2209,8 +2209,8 @@ if("serviceWorker" in navigator){
  reward:30, url:"https://luisarielmelosousa-netizen.github.io/phantom-games/parkour-smilephantom.html"},
     {id:"puzzle", title:"Jogue o Quebra-Cabeças SmilePhantom", desc:"Abra o jogo e monte uma imagem do SmilePhantom ou do Eclipse.",
      reward:30, url:"https://luisarielmelosousa-netizen.github.io/quebra-cabecas-smilephantom/"},
-    {id:"rpg", title:"Jogue o SmilePhantom RPG", desc:"Abra o RPG, explore a vila e fale com os NPCs.",
-     reward:30, url:"https://luisarielmelosousa-netizen.github.io/smilephantom-rpg/"},
+    {id:"rpg", title:"Jogue o SmilePhantom RPG", desc:"Abra o remake do RPG, explore o mundo e faça as 35 missões.",
+     reward:30, url:"https://luisarielmelosousa-netizen.github.io/phantom-games/smilephantom-rpg.html"},
     {id:"hunt", title:"Complete uma rodada do Caça-Moedas", desc:"Jogue os 25 segundos até o fim aqui na loja.", reward:20},
     {id:"golden", title:"Colete uma moeda dourada", desc:"A moeda dourada do Caça-Moedas vale 15 — e essa missão paga mais.", reward:15}
   ];
